@@ -1,0 +1,72 @@
+<odoo>
+  <!-- Custom Employee List/Form (does not inherit core view IDs) -->
+  <record id="view_org_employee_list_admin_suite" model="ir.ui.view">
+    <field name="name">hr.employee.list.admin_suite</field>
+    <field name="model">hr.employee</field>
+    <field name="arch" type="xml">
+      <list string="Employees">
+        <field name="name"/>
+        <field name="emp_no"/>
+        <field name="noc_branch_id"/>
+        <field name="work_phone" class="o_force_ltr"/>
+        <field name="work_email"/>
+        <field name="company_id" groups="base.group_multi_company"/>
+        <field name="department_id"/>
+        <field name="job_title"/>
+        <field name="parent_id" widget="many2one_avatar_user"/>
+        <field name="coach_id" widget="many2one_avatar_user" optional="show"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_org_employee_form_admin_suite" model="ir.ui.view">
+    <field name="name">hr.employee.form.admin_suite</field>
+    <field name="model">hr.employee</field>
+    <field name="arch" type="xml">
+      <form string="Employee (Admin Suite)">
+        <sheet>
+          <group>
+            <group>
+              <field name="name"/>
+              <field name="emp_no"/>
+              <field name="noc_branch_id"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+            </group>
+            <group>
+              <field name="department_id"/>
+              <field name="job_id"/>
+              <field name="job_title"/>
+              <field name="parent_id" widget="many2one_avatar_user"/>
+              <field name="coach_id" widget="many2one_avatar_user"/>
+            </group>
+          </group>
+
+          <group string="Work Contact">
+            <group>
+              <field name="work_phone" class="o_force_ltr"/>
+              <field name="work_email"/>
+            </group>
+            <group>              <field name="mobile_phone" class="o_force_ltr"/>
+            </group>
+          </group>
+
+          <notebook>
+            <page string="Chatter">
+              <field name="message_ids" widget="mail_thread"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_org_employees_admin_suite" model="ir.actions.act_window">
+    <field name="name">Employees (Admin Suite)</field>
+    <field name="res_model">hr.employee</field>
+    <field name="view_mode">list,form</field>
+    <field name="view_id" ref="view_org_employee_list_admin_suite"/>
+  </record>
+
+  <menuitem id="menu_org_employees_admin_suite" name="Employees"
+            parent="menu_noc_org" action="action_org_employees_admin_suite" sequence="20"/>
+</odoo>

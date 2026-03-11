@@ -1,0 +1,21 @@
+{
+    "name": "Admin Suite (Odoo 18 Community)",
+    "version": "18.0.1.0.0",
+    "category": "Human Resources",
+    "summary": "Organization structure, approvals workflow, custody, archiving (Community-ready)",
+    "depends": ["base", "mail", "hr", "hr_attendance", "stock"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "data/sequences.xml",
+        "views/menus.xml",
+        "views/branch_views.xml",
+        "views/org_employee_views.xml",
+        "views/org_department_views.xml",
+        "views/approval_request_views.xml",
+        "views/archive_views.xml",
+        "views/res_company_views.xml",
+    ],
+    "application": True,
+    "license": "LGPL-3",
+}

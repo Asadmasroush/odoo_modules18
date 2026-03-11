@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_noc_branch_user,org.branch user,model_org_branch,admin_suite.group_noc_user,1,0,0,0
+access_noc_branch_admin,org.branch admin,model_org_branch,admin_suite.group_noc_admin,1,1,1,1
+access_noc_approval_user,noc.approval user,model_org_approval_request,admin_suite.group_noc_user,1,0,1,0
+access_noc_approval_manager,noc.approval manager,model_org_approval_request,admin_suite.group_noc_manager,1,1,0,0
+access_noc_approval_admin,noc.approval admin,model_org_approval_request,admin_suite.group_noc_admin,1,1,1,1
+access_noc_archive_user,noc.archive user,model_org_archive_document,admin_suite.group_noc_user,1,0,0,0
+access_noc_archive_admin,noc.archive admin,model_org_archive_document,admin_suite.group_noc_admin,1,1,1,1
+access_noc_archive_log_admin,noc.archive log admin,model_org_archive_access_log,admin_suite.group_noc_admin,1,0,0,0

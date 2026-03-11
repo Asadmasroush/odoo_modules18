@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Wizard Form View -->
+    <record id="view_product_manufacturer_wizard_form" model="ir.ui.view">
+        <field name="name">product.manufacturer.wizard.form</field>
+        <field name="model">product.manufacturer.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Assign Brand to Products">
+                <group>
+                    <group>
+                        <field name="product_count" readonly="1"/>
+                        <field name="manufacturer_id" 
+                               widget="many2one"
+                               options="{'no_create': True}"
+                               placeholder="Select a brand..."/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_assign_brand" 
+                            string="Assign Brand" 
+                            type="object" 
+                            class="btn-primary"
+                            data-hotkey="q"/>
+                    <button string="Cancel" 
+                            class="btn-secondary" 
+                            special="cancel"
+                            data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action for Product Template -->
+    <record id="action_product_manufacturer_wizard_template" model="ir.actions.act_window">
+        <field name="name">Assign Brand</field>
+        <field name="res_model">product.manufacturer.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <!-- Action for Product Variant -->
+    <record id="action_product_manufacturer_wizard_variant" model="ir.actions.act_window">
+        <field name="name">Assign Brand</field>
+        <field name="res_model">product.manufacturer.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+</odoo>

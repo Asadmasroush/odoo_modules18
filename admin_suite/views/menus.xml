@@ -1,0 +1,8 @@
+<odoo>
+  <menuitem id="menu_noc_root" name="Admin Suite" sequence="10"/>
+
+  <menuitem id="menu_noc_org" name="Organization" parent="menu_noc_root" sequence="10"/>
+  <menuitem id="menu_noc_approvals" name="Approvals" parent="menu_noc_root" sequence="20"/>
+  <menuitem id="menu_noc_archive" name="Archiving" parent="menu_noc_root" sequence="30"/>
+
+</odoo>

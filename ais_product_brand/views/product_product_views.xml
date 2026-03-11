@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Inherit Product Variant Form View -->
+        <record id="view_product_product_form_inherit" model="ir.ui.view">
+            <field name="name">product.product.form.inherit</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_normal_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='categ_id']" position="after">
+                    <field name="manufacturer_id"
+                           options="{'no_create_edit': True, 'no_open': True}"
+                           placeholder="Select a brand..."/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Inherit Product Variant list View -->
+        <record id="view_product_product_list_inherit" model="ir.ui.view">
+            <field name="name">product.product.list.inherit</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_product_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='categ_id']" position="after">
+                    <field name="manufacturer_name" optional="show" string="Brand"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Inherit Product Variant Search View -->
+        <record id="view_product_product_search_inherit" model="ir.ui.view">
+            <field name="name">product.product.search.inherit</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_search_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <field name="manufacturer_id" string="Brand"/>
+                </xpath>
+                <xpath expr="//search/group" position="inside">
+                    <filter string="Brand"
+                            name="group_manufacturer"
+                            context="{'group_by': 'manufacturer_id'}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Inherit Product Variant Kanban View -->
+        <record id="view_product_product_kanban_inherit" model="ir.ui.view">
+            <field name="name">product.product.kanban.inherit</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_kanban_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//kanban" position="inside">
+                    <field name="manufacturer_logo" invisible="1"/>
+                    <field name="manufacturer_name" invisible="1"/>
+                </xpath>
+                <xpath expr="//main" position="inside">
+                    <div t-if="record.manufacturer_name.raw_value">
+                        Brand:
+                        <t t-esc="record.manufacturer_name.value"/>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

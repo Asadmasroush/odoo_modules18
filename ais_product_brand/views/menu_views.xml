@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+        <!-- Main Menu Item under Inventory/Configuration -->
+        <menuitem 
+                id="menu_manufacturer_root"
+                name="Product Brands"
+                parent="stock.menu_stock_config_settings"
+                action="action_manufacturer"
+                sequence="25"
+                groups="group_product_brand_user"/>
+
+        <!-- Alternative Menu under Products -->
+        <menuitem id="menu_manufacturer_products"
+                  name="Brands"
+                  parent="stock.menu_stock_inventory_control"
+                  action="action_manufacturer"
+                  sequence="5"
+                  groups="group_product_brand_user"/>
+
+</odoo>

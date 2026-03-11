@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_manufacturer_user,product.manufacturer.user,model_product_manufacturer,group_product_brand_user,1,0,0,0
+access_product_manufacturer_stock_user,product.manufacturer.stock.user,model_product_manufacturer,stock.group_stock_user,1,1,1,0
+access_product_manufacturer_stock_manager,product.manufacturer.stock.manager,model_product_manufacturer,stock.group_stock_manager,1,1,1,1
+access_product_manufacturer_public,product.manufacturer.public,model_product_manufacturer,base.group_user,1,0,0,0
+access_product_manufacturer_wizard_user,product.manufacturer.wizard.user,model_product_manufacturer_wizard,group_product_brand_user,1,1,1,1

@@ -1,0 +1,14 @@
+<odoo>
+  <record id="view_res_company_form_inherit_admin_suite" model="ir.ui.view">
+    <field name="name">res.company.form.inherit.admin_suite</field>
+    <field name="model">res.company</field>
+    <field name="inherit_id" ref="base.view_company_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet//group" position="inside">
+        <group string="Admin Suite">
+          <field name="default_gm_user_id" options="{'no_create': True}"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+</odoo>

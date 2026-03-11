@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem
+        id="menu_hr_employee_coe_chart"
+        name="Coe Chart"
+        action="action_hr_coe_chart_employee"
+        groups="hr.group_hr_user"
+        parent="hr.menu_hr_employee_payroll"
+        sequence="5"
+    />
+
+</odoo>

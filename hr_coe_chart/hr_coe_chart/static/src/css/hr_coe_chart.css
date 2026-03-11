@@ -1,0 +1,15 @@
+.o_hr_coe_chart_container {
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    min-height: 300px;
+}
+
+.o_hr_coe_chart_view {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.o_hr_coe_chart_view strong {
+    color: #007bff;
+}

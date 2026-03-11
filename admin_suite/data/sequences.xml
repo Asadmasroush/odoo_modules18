@@ -1,0 +1,8 @@
+<odoo>
+  <record id="seq_noc_approval_request" model="ir.sequence">
+    <field name="name">ORG Approval Request</field>
+    <field name="code">org.approval.request</field>
+    <field name="prefix">APR/%(year)s/</field>
+    <field name="padding">5</field>
+  </record>
+</odoo>

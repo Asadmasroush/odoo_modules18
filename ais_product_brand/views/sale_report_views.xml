@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_product_search_inherit_brand" model="ir.ui.view">
+        <field name="name">sale.report.search.inherit.brand</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.view_order_product_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@expand='0']" position="inside">
+                <filter
+                    string="Product Brand"
+                    name="group_by_product_brand"
+                    context="{'group_by':'product_brand_id'}"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

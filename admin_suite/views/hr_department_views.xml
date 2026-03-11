@@ -1,0 +1,14 @@
+<odoo>
+  <record id="view_hr_department_form_inherit_noc" model="ir.ui.view">
+    <field name="name">hr.department.form.inherit.noc</field>
+    <field name="model">hr.department</field>
+    <field name="inherit_id" ref="hr.hr_department_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet//group" position="inside">
+        <field name="noc_branch_id"/>
+        <field name="entity_type"/>
+        <field name="manager_id"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

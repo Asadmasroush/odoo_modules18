@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.ReceiptHeader" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('cashier')]" position="after">
+           <div t-if="props.data.invoice_name" style="font-size: 0.80rem; font-weight: bold; margin-top: 7px;">
+                <span>Invoice: </span>
+               <t t-esc="props.data.invoice_name"/>
+            </div>
+        </xpath>
+    </t>
+</templates>

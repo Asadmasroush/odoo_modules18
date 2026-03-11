@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Demo Brands -->
+        <record id="manufacturer_demo_1" model="product.manufacturer">
+            <field name="name">TechBrand Pro</field>
+            <field name="sequence">10</field>
+            <field name="website_url">https://www.techbrandpro.example.com</field>
+            <field name="email">contact@techbrandpro.example.com</field>
+            <field name="phone">+1-555-0100</field>
+            <field name="description">Leading technology brand specializing in innovative electronic products</field>
+            <field name="color">3</field>
+        </record>
+
+        <record id="manufacturer_demo_2" model="product.manufacturer">
+            <field name="name">HomeStyle Living</field>
+            <field name="sequence">20</field>
+            <field name="website_url">https://www.homestyleliving.example.com</field>
+            <field name="email">info@homestyleliving.example.com</field>
+            <field name="phone">+1-555-0200</field>
+            <field name="description">Premium home and lifestyle products for modern living</field>
+            <field name="color">5</field>
+        </record>
+
+        <record id="manufacturer_demo_3" model="product.manufacturer">
+            <field name="name">EcoGreen Solutions</field>
+            <field name="sequence">30</field>
+            <field name="website_url">https://www.ecogreensolutions.example.com</field>
+            <field name="email">sales@ecogreensolutions.example.com</field>
+            <field name="phone">+1-555-0300</field>
+            <field name="description">Sustainable and eco-friendly products for conscious consumers</field>
+            <field name="color">2</field>
+        </record>
+
+        <record id="manufacturer_demo_4" model="product.manufacturer">
+            <field name="name">SportMax Athletics</field>
+            <field name="sequence">40</field>
+            <field name="website_url">https://www.sportmaxathletics.example.com</field>
+            <field name="email">support@sportmaxathletics.example.com</field>
+            <field name="phone">+1-555-0400</field>
+            <field name="description">Professional sports equipment and athletic gear</field>
+            <field name="color">1</field>
+        </record>
+
+        <record id="manufacturer_demo_5" model="product.manufacturer">
+            <field name="name">Culinary Masters</field>
+            <field name="sequence">50</field>
+            <field name="website_url">https://www.culinarymasters.example.com</field>
+            <field name="email">hello@culinarymasters.example.com</field>
+            <field name="phone">+1-555-0500</field>
+            <field name="description">Professional kitchen equipment and culinary tools</field>
+            <field name="color">4</field>
+        </record>
+
+    </data>
+</odoo>

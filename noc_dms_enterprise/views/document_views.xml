@@ -1,0 +1,170 @@
+<odoo>
+  <record id="action_dms_document" model="ir.actions.act_window">
+    <field name="name">Documents</field>
+    <field name="res_model">noc.dms.document</field>
+    <field name="view_mode">kanban,tree,form</field>
+  </record>
+
+  <record id="view_dms_document_search" model="ir.ui.view">
+    <field name="name">noc.dms.document.search</field>
+    <field name="model">noc.dms.document</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="document_number"/>
+        <field name="name"/>
+        <field name="folder_path"/>
+        <field name="owner_id"/>
+        <field name="department"/>
+        <field name="branch"/>
+        <field name="year"/>
+        <filter name="filter_my" string="My Documents" domain="[('owner_id','=',uid)]"/>
+        <filter name="filter_draft" string="Draft" domain="[('state','=','draft')]"/>
+        <filter name="filter_review" string="In Review" domain="[('state','=','review')]"/>
+        <filter name="filter_signed" string="Signed" domain="[('state','=','signed')]"/>
+        <filter name="filter_archived" string="Archived" domain="[('state','=','archived')]"/>
+      </search>
+    </field>
+  </record>
+
+  <record id="view_dms_document_kanban" model="ir.ui.view">
+    <field name="name">noc.dms.document.kanban</field>
+    <field name="model">noc.dms.document</field>
+    <field name="arch" type="xml">
+      <kanban>
+        <field name="name"/>
+        <field name="document_number"/>
+        <field name="folder_id"/>
+        <field name="state"/>
+        <field name="confidentiality_level"/>
+        <field name="owner_id"/>
+        <field name="year"/>
+        <templates>
+          <t t-name="kanban-box">
+            <div class="oe_kanban_card">
+              <div><strong><field name="document_number"/></strong></div>
+              <div style="font-size:14px; font-weight:600;"><field name="name"/></div>
+              <div class="text-muted"><field name="folder_id"/></div>
+              <div style="margin-top:6px;">
+                <field name="confidentiality_level"/>
+                <field name="year"/>
+              </div>
+              <div class="text-muted"><field name="owner_id"/></div>
+            </div>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+
+  <record id="view_dms_document_tree" model="ir.ui.view">
+    <field name="name">noc.dms.document.tree</field>
+    <field name="model">noc.dms.document</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="document_number"/>
+        <field name="name"/>
+        <field name="folder_id"/>
+        <field name="state"/>
+        <field name="confidentiality_level"/>
+        <field name="owner_id"/>
+        <field name="year"/>
+        <field name="create_date"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_dms_document_form" model="ir.ui.view">
+    <field name="name">noc.dms.document.form</field>
+    <field name="model">noc.dms.document</field>
+    <field name="arch" type="xml">
+      <form string="Document">
+        <header>
+          <button name="action_set_review" type="object" string="Send to Review" class="btn-secondary"
+                  attrs="{'invisible':[('state','!=','draft')]}" groups="noc_dms_enterprise.group_dms_officer"/>
+          <button name="action_set_approved" type="object" string="Approve" class="btn-primary"
+                  attrs="{'invisible':[('state','!=','review')]}" groups="noc_dms_enterprise.group_dms_manager"/>
+          <button name="action_open_sign_wizard" type="object" string="Sign"
+                  class="btn-primary"
+                  attrs="{'invisible':[('state','in',['signed','archived'])]}"
+                  groups="noc_dms_enterprise.group_dms_officer"/>
+          <button name="action_set_archived" type="object" string="Archive" class="btn-secondary"
+                  attrs="{'invisible':[('state','in',['archived'])]}" groups="noc_dms_enterprise.group_dms_officer"/>
+          <button name="action_download_document" type="object" string="Download" class="btn-secondary"/>
+          <button name="action_open_upload_original_wizard" type="object"
+                  string="Upload ORIGINAL" class="btn-secondary"
+                  groups="noc_dms_enterprise.group_dms_manager"/>
+          <button name="action_rebuild_signed_pdf" type="object"
+                  string="Rebuild Signed PDF" class="btn-secondary"
+                  groups="noc_dms_enterprise.group_dms_manager"/>
+          <button name="action_open_reset_signatures_wizard" type="object"
+                  string="Reset Signatures" class="btn-danger"
+                  groups="noc_dms_enterprise.group_dms_manager"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,review,approved,signed,archived"/>
+        </header>
+        <sheet>
+          <field name="is_locked_after_signature" invisible="1"/>
+          <div class="oe_button_box" name="button_box">
+            <button type="action" name="%(noc_dms_enterprise.action_dms_signature)d"
+                    class="oe_stat_button" icon="fa-pencil-square-o">
+              <field name="signature_count" widget="statinfo" string="Signatures"/>
+            </button>
+          </div>
+          <div class="oe_title">
+            <h1><field name="name"/></h1>
+            <div class="text-muted">
+              <span>Document No:</span> <field name="document_number" readonly="1"/>
+            </div>
+          </div>
+          <group>
+            <group>
+              <field name="folder_id" attrs="{'readonly':[('is_locked_after_signature','=',True)]}"/>
+              <field name="owner_id"/>
+              <field name="year" attrs="{'readonly':[('is_locked_after_signature','=',True)]}"/>
+              <field name="expiry_date"/>
+            </group>
+            <group>
+              <field name="confidentiality_level" attrs="{'readonly':[('is_locked_after_signature','=',True)]}"/>
+              <field name="tags" placeholder="contract, policy, memo..."/>
+              <field name="original_attachment_id" readonly="1" groups="noc_dms_enterprise.group_dms_manager"/>
+              <field name="original_filename" readonly="1" groups="noc_dms_enterprise.group_dms_manager"/>
+            </group>
+          </group>
+          <group string="Signature Policy" groups="noc_dms_enterprise.group_dms_manager">
+            <field name="signature_mode"/>
+            <field name="required_signer_ids" widget="many2many_tags"/>
+          </group>
+          <notebook>
+            <page string="File">
+              <group>
+                <field name="file" filename="filename" attrs="{'readonly':[('is_locked_after_signature','=',True)]}"/>
+                <field name="filename" attrs="{'readonly':[('is_locked_after_signature','=',True)]}"/>
+              </group>
+            </page>
+            <page string="Signatures">
+              <field name="signature_ids" context="{'default_document_id': active_id}">
+                <tree>
+                  <field name="user_id"/>
+                  <field name="status"/>
+                  <field name="signature_date"/>
+                  <field name="note"/>
+                </tree>
+              </field>
+            </page>
+            <page string="Signature Progress">
+              <group>
+                <field name="signature_done_ids" widget="many2many_tags" readonly="1"/>
+                <field name="signature_pending_ids" widget="many2many_tags" readonly="1"/>
+                <field name="is_signature_complete" readonly="1"/>
+              </group>
+            </page>
+            <page string="Chatter">
+              <field name="message_follower_ids" widget="mail_followers"/>
+              <field name="activity_ids" widget="mail_activity"/>
+              <field name="message_ids" widget="mail_thread"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

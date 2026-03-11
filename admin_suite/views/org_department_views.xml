@@ -1,0 +1,50 @@
+<odoo>
+  <!-- Custom Department List/Form -->
+  <record id="view_org_department_list_admin_suite" model="ir.ui.view">
+    <field name="name">hr.department.list.admin_suite</field>
+    <field name="model">hr.department</field>
+    <field name="arch" type="xml">
+      <list string="Departments">
+        <field name="name"/>
+        <field name="noc_branch_id"/>
+        <field name="entity_type"/>
+        <field name="manager_id"/>
+        <field name="parent_id"/>
+        <field name="company_id" groups="base.group_multi_company"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_org_department_form_admin_suite" model="ir.ui.view">
+    <field name="name">hr.department.form.admin_suite</field>
+    <field name="model">hr.department</field>
+    <field name="arch" type="xml">
+      <form string="Department (Admin Suite)">
+        <sheet>
+          <group>
+            <group>
+              <field name="name"/>
+              <field name="parent_id"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+            </group>
+            <group>
+              <field name="noc_branch_id"/>
+              <field name="entity_type"/>
+              <field name="manager_id"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_org_departments_admin_suite" model="ir.actions.act_window">
+    <field name="name">Departments (Admin Suite)</field>
+    <field name="res_model">hr.department</field>
+    <field name="view_mode">list,form</field>
+    <field name="view_id" ref="view_org_department_list_admin_suite"/>
+  </record>
+
+  <menuitem id="menu_org_departments_admin_suite" name="Departments"
+            parent="menu_noc_org" action="action_org_departments_admin_suite" sequence="30"/>
+</odoo>

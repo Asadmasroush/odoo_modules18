@@ -1,0 +1,13 @@
+<odoo>
+  <record id="view_hr_job_form_inherit_noc" model="ir.ui.view">
+    <field name="name">hr.job.form.inherit.noc</field>
+    <field name="model">hr.job</field>
+    <field name="inherit_id" ref="hr.view_hr_job_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet//group" position="inside">
+        <field name="job_category"/>
+        <field name="job_level"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
