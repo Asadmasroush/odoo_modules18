@@ -1,8 +1,0 @@
-<odoo>
-    <record id="seq_dms_document" model="ir.sequence">
-        <field name="name">DMS Document</field>
-        <field name="code">dms.document</field>
-        <field name="prefix">DOC-%(year)s-</field>
-        <field name="padding">5</field>
-    </record>
-</odoo>
